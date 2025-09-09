@@ -1,27 +1,33 @@
-var board = [];
-var rows = 8;
-var columns = 8;
+let board = [];
+let rows = 8;
+let columns = 8;
 
-var minesCount = 5;
-var minesLocation = [];
+let minesCount = window.prompt("How many bombs should there be between 1 - 63");
+let minesLocation = []; // "2-2", "3-4", "2-1"
 
-var tilesClicked = 0;
-var flagEnabled = false;
+let tilesClicked = 0; //goal to click all tiles except the ones containing mines
+let flagEnabled = false;
 
-var gameOver = false;
+let gameOver = false;
 
 window.onload = function () {
   startGame();
 };
 
 function setMines() {
+  // minesLocation.push("2-2");
+  // minesLocation.push("2-3");
+  // minesLocation.push("5-6");
+  // minesLocation.push("3-4");
+  // minesLocation.push("1-1");
+
   let minesLeft = minesCount;
   while (minesLeft > 0) {
     let r = Math.floor(Math.random() * rows);
     let c = Math.floor(Math.random() * columns);
     let id = r.toString() + "-" + c.toString();
 
-    if (minesLocation.includes(id)) {
+    if (!minesLocation.includes(id)) {
       minesLocation.push(id);
       minesLeft -= 1;
     }
@@ -64,6 +70,7 @@ function clickTile() {
   if (gameOver || this.classList.contains("tile-clicked")) {
     return;
   }
+
   let tile = this;
   if (flagEnabled) {
     if (tile.innerText == "") {
@@ -75,13 +82,13 @@ function clickTile() {
   }
 
   if (minesLocation.includes(tile.id)) {
-    //alert("GAME OVER");
+    // alert("GAME OVER");
     gameOver = true;
     revealMines();
     return;
   }
 
-  let coords = tile.id.split("-");
+  let coords = tile.id.split("-"); // "0-0" -> ["0", "0"]
   let r = parseInt(coords[0]);
   let c = parseInt(coords[1]);
   checkMine(r, c);
@@ -152,6 +159,7 @@ function checkMine(r, c) {
     gameOver = true;
   }
 }
+
 function checkTile(r, c) {
   if (r < 0 || r >= rows || c < 0 || c >= columns) {
     return 0;
